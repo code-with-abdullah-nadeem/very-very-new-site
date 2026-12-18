@@ -1,23 +1,15 @@
 import { FormEvent, useState } from 'react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Tv,
-  Wifi,
-} from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone, ShieldCheck, Tv, Wifi } from 'lucide-react';
 import { lookupZipRegion, ServiceId, SITE } from '../config/site';
 
-const SERVICE_OPTIONS: { id: ServiceId; label: string; icon: typeof Wifi }[] = [
+const SERVICE_PILLS: { id: ServiceId; label: string; icon: typeof Wifi }[] = [
   { id: 'internet', label: 'Internet', icon: Wifi },
   { id: 'tv', label: 'Cable TV', icon: Tv },
-  { id: 'security', label: 'Security', icon: ShieldCheck },
+  { id: 'security', label: 'Home Security', icon: ShieldCheck },
 ];
 
 export function HeroSection() {
-  const [selectedServices, setSelectedServices] = useState<ServiceId[]>(['internet', 'tv']);
+  const [selectedServices, setSelectedServices] = useState<ServiceId[]>(['internet', 'tv', 'security']);
   const [zipInput, setZipInput] = useState('');
   const [zipError, setZipError] = useState('');
   const [checkedZip, setCheckedZip] = useState<string | null>(null);
@@ -31,11 +23,11 @@ export function HeroSection() {
     });
   };
 
-  const handleZipSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const cleaned = zipInput.replace(/\D/g, '').slice(0, 5);
     if (cleaned.length !== 5) {
-      setZipError('Please enter a valid 5-digit U.S. ZIP code.');
+      setZipError('Enter a valid 5-digit U.S. ZIP code to preview regional availability.');
       setCheckedZip(null);
       return;
     }
@@ -46,176 +38,165 @@ export function HeroSection() {
   const regionData = checkedZip ? lookupZipRegion(checkedZip) : null;
 
   return (
-    <section className="hero" aria-labelledby="hero-heading">
-      <div className="container hero-grid">
-        <div>
-          <span className="eyebrow-pill">
-            <span>Street-Verified Residential Utility Desk</span>
-          </span>
+    <section className="hero-poster" aria-labelledby="hero-heading">
+      <div className="container">
+        <div className="hero-main-grid">
+          <div>
+            <div className="hero-kicker">
+              <span className="hero-kicker-tag">getinternetonline.us</span>
+              <span>Independent Residential Utility Desk</span>
+            </div>
 
-          <h1 id="hero-heading" className="hero-title">
-            Home Internet, Live Cable TV &amp; Smart Security — <em>Matched to Your Street.</em>
-          </h1>
+            <h1 id="hero-heading" className="hero-headline">
+              One Direct Line for <span>Internet, Cable TV</span> &amp; Home Security.
+            </h1>
 
-          <p className="hero-lead">
-            Skip carrier runaround and generic neighborhood estimates. At{' '}
-            <strong>{SITE.domain}</strong>, we walk through actual fiber and cable lines reaching
-            your address, regional TV channel lineups, and right-sized home security monitoring in
-            one clear phone call.
-          </p>
+            <p className="hero-subcopy">
+              Stop guessing which fiber lines, live TV channel packages, or 24/7 security kits
+              actually serve your street. Preview your ZIP below or call our residential desk to
+              verify exact street-level options in minutes.
+            </p>
 
-          <div className="hero-ctas">
-            <a className="btn btn-copper btn-lg mono" href={SITE.phoneHref}>
-              <Phone size={18} aria-hidden="true" />
-              <span>Call {SITE.phoneDisplay}</span>
-            </a>
-            <a className="btn btn-outline btn-lg" href="#planner">
-              <span>Size Your Household Plan</span>
-              <ArrowRight size={17} aria-hidden="true" />
-            </a>
+            {/* Horizontal Command Bar */}
+            <div className="zip-command">
+              <div className="zip-command-top">
+                <span className="zip-command-label">ZIP Coverage Command</span>
+                <div className="zip-pill-group" role="group" aria-label="Filter services">
+                  {SERVICE_PILLS.map(({ id, label, icon: Icon }) => {
+                    const active = selectedServices.includes(id);
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`zip-pill ${active ? 'is-active' : ''}`}
+                        aria-pressed={active}
+                        onClick={() => toggleService(id)}
+                      >
+                        <Icon size={13} aria-hidden="true" />
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <form className="zip-bar-form" onSubmit={handleSubmit} noValidate>
+                <div className="zip-field-wrap">
+                  <MapPin size={16} className="zip-field-icon" aria-hidden="true" />
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
+                    maxLength={5}
+                    aria-label="Enter 5-digit ZIP code"
+                    placeholder="Enter 5-digit ZIP (e.g. 75024)"
+                    className="zip-field"
+                    value={zipInput}
+                    onChange={(e) => {
+                      setZipInput(e.target.value.replace(/\D/g, '').slice(0, 5));
+                      if (zipError) setZipError('');
+                    }}
+                  />
+                </div>
+
+                <button type="submit" className="btn btn-citron">
+                  <span>Check Area</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </button>
+
+                <a className="btn btn-ghost-dark mono" href={SITE.phoneHref}>
+                  <Phone size={15} aria-hidden="true" />
+                  <span>{SITE.phoneShort}</span>
+                </a>
+              </form>
+
+              {zipError && (
+                <p className="zip-err" role="alert">
+                  {zipError}
+                </p>
+              )}
+
+              {regionData && checkedZip && (
+                <div className="zip-drawer-result" aria-live="polite">
+                  <div>
+                    <div className="zip-drawer-meta">
+                      <span className="zip-code-badge">ZIP {checkedZip}</span>
+                      <span className="mono" style={{ fontSize: '0.74rem', color: '#a6afb7' }}>
+                        {regionData.statesHint}
+                      </span>
+                    </div>
+                    <h3>{regionData.regionName}</h3>
+                    <p>{regionData.infrastructureNote}</p>
+                  </div>
+                  <a className="btn btn-citron btn-sm mono" href={SITE.phoneHref}>
+                    <Phone size={14} aria-hidden="true" />
+                    <span>Verify Street: {SITE.phoneShort}</span>
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <p className="hero-micro-note">
+              Exact fiber drop, regional sports lineups, and monthly promotional rates are verified
+              at your exact street address by calling{' '}
+              <a href={SITE.phoneHref} className="mono" style={{ color: '#d4f358' }}>
+                {SITE.phoneDisplay}
+              </a>
+              .
+            </p>
           </div>
 
-          <div className="hero-pillars">
-            <div className="pillar-item">
-              <strong>Address-First Checks</strong>
-              <span>Fiber, coax &amp; 5G verified by street drop</span>
+          {/* Curated 3-Vertical Bento Photo Collage */}
+          <div className="hero-collage" aria-label="Home connectivity, television, and security visuals">
+            <div className="collage-card collage-card-wide">
+              <img
+                src="/images/service-internet.jpg"
+                alt="Modern home office with oak shelving and minimalist Wi-Fi mesh router"
+              />
+              <span className="collage-tag">01 / Fiber &amp; Multi-Gig Broadband</span>
             </div>
-            <div className="pillar-item">
-              <strong>Standalone or Bundled</strong>
-              <span>Order one service or align all three</span>
+            <div className="collage-card">
+              <img
+                src="/images/service-tv.jpg"
+                alt="Contemporary living room with wall-mounted 4K television"
+              />
+              <span className="collage-tag">02 / 4K Live Cable TV</span>
             </div>
-            <div className="pillar-item">
-              <strong>Clear Pricing Terms</strong>
-              <span>Equipment, DVR &amp; contract terms explained upfront</span>
+            <div className="collage-card">
+              <img
+                src="/images/service-security.jpg"
+                alt="Modern front entryway with matte-charcoal smart video doorbell"
+              />
+              <span className="collage-tag">03 / 24/7 Home Security</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <aside className="zip-desk" aria-label="ZIP code infrastructure preview">
-          <div className="zip-desk-header">
-            <div>
-              <h2>Check Your Area First</h2>
-              <p>Select what your home needs and enter your 5-digit ZIP code.</p>
+      {/* Swiss 4-Column Architectural Spec Ticker */}
+      <div className="hero-ticker">
+        <div className="container">
+          <div className="hero-ticker-grid">
+            <div className="ticker-cell">
+              <span className="ticker-label">Home Broadband</span>
+              <span className="ticker-value mono">300 Mbps – 2 Gbps</span>
             </div>
-            <span className="desk-badge">US Coverage</span>
-          </div>
-
-          <span className="service-toggle-label">1. Services you want to review</span>
-          <div className="service-toggles" role="group" aria-label="Select services to check">
-            {SERVICE_OPTIONS.map(({ id, label, icon: Icon }) => {
-              const isSelected = selectedServices.includes(id);
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  className={`service-chip ${isSelected ? 'is-selected' : ''}`}
-                  aria-pressed={isSelected}
-                  onClick={() => toggleService(id)}
-                >
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <form onSubmit={handleZipSubmit} noValidate>
-            <label htmlFor="zip-lookup-input" className="service-toggle-label">
-              2. Your 5-digit ZIP code
-            </label>
-            <div className="zip-input-row">
-              <div className="zip-input-wrap">
-                <MapPin size={17} className="zip-input-icon" aria-hidden="true" />
-                <input
-                  id="zip-lookup-input"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="postal-code"
-                  maxLength={5}
-                  placeholder="e.g. 75024"
-                  className="zip-input"
-                  value={zipInput}
-                  onChange={(e) => {
-                    const digits = e.target.value.replace(/\D/g, '').slice(0, 5);
-                    setZipInput(digits);
-                    if (zipError) setZipError('');
-                  }}
-                />
-              </div>
-              <button type="submit" className="btn btn-pine">
-                Preview
-              </button>
+            <div className="ticker-cell">
+              <span className="ticker-label">Live TV &amp; Sports</span>
+              <span className="ticker-value mono">75 – 220+ Channels</span>
             </div>
-            {zipError && (
-              <p className="zip-error" role="alert">
-                {zipError}
-              </p>
-            )}
-          </form>
-
-          {regionData && checkedZip ? (
-            <div className="zip-result" aria-live="polite">
-              <div className="zip-result-top">
-                <span className="zip-result-code">ZIP {checkedZip}</span>
-                <span style={{ fontSize: '0.76rem', color: '#4c5550', fontWeight: 600 }}>
-                  {regionData.statesHint}
-                </span>
-              </div>
-              <h3>{regionData.regionName}</h3>
-              <p>{regionData.infrastructureNote}</p>
-
-              <ul className="zip-result-list">
-                {selectedServices.includes('internet') && (
-                  <li>
-                    <CheckCircle2 size={15} color="#1a4b39" aria-hidden="true" />
-                    <span>{regionData.typicalTiers[0]}</span>
-                  </li>
-                )}
-                {selectedServices.includes('tv') && (
-                  <li>
-                    <CheckCircle2 size={15} color="#1a4b39" aria-hidden="true" />
-                    <span>{regionData.typicalTiers[1]}</span>
-                  </li>
-                )}
-                {selectedServices.includes('security') && (
-                  <li>
-                    <CheckCircle2 size={15} color="#1a4b39" aria-hidden="true" />
-                    <span>{regionData.typicalTiers[2]}</span>
-                  </li>
-                )}
-              </ul>
-
-              <a className="btn btn-copper btn-block mono" href={SITE.phoneHref}>
-                <Phone size={16} aria-hidden="true" />
-                <span>Verify Street Line: {SITE.phoneShort}</span>
+            <div className="ticker-cell">
+              <span className="ticker-label">Smart Protection</span>
+              <span className="ticker-value">24/7 LTE Monitored</span>
+            </div>
+            <div className="ticker-cell">
+              <span className="ticker-label">Toll-Free Desk</span>
+              <a href={SITE.phoneHref} className="ticker-value mono" style={{ color: '#d4f358' }}>
+                {SITE.phoneDisplay}
               </a>
             </div>
-          ) : (
-            <div
-              style={{
-                marginTop: '1.1rem',
-                padding: '1.05rem 1.15rem',
-                borderRadius: '12px',
-                background: '#f6f4ef',
-                border: '1px dashed #c8c1b4',
-              }}
-            >
-              <p style={{ margin: '0 0 0.75rem', fontSize: '0.86rem', color: '#4c5550' }}>
-                Prefer to skip forms and check your exact street address immediately? Speak directly
-                with a residential specialist.
-              </p>
-              <a className="btn btn-outline btn-sm btn-block mono" href={SITE.phoneHref}>
-                <Phone size={15} aria-hidden="true" />
-                <span>Direct Line: {SITE.phoneDisplay}</span>
-              </a>
-            </div>
-          )}
-
-          <p className="zip-footnote">
-            ZIP lookup shows regional infrastructure profiles. Exact line speed, regional TV
-            channel lineups, and monthly promotional rates are confirmed by street address.
-          </p>
-        </aside>
+          </div>
+        </div>
       </div>
     </section>
   );

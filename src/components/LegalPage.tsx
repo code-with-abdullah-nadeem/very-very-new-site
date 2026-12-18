@@ -65,7 +65,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
               <p>
                 You may request access to, correction of, or deletion of contact information you
                 previously shared with {SITE.brandName} by emailing{' '}
-                <a href={`mailto:${SITE.email}`} style={{ color: '#c2532b', fontWeight: 600 }}>
+                <a href={`mailto:${SITE.email}`} style={{ color: '#0a5c36', fontWeight: 600 }}>
                   {SITE.email}
                 </a>{' '}
                 or calling <strong className="mono">{SITE.phoneDisplay}</strong>.
@@ -110,7 +110,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
               <h2>4. Contact Information</h2>
               <p>
                 Questions about these terms may be sent to{' '}
-                <a href={`mailto:${SITE.email}`} style={{ color: '#c2532b', fontWeight: 600 }}>
+                <a href={`mailto:${SITE.email}`} style={{ color: '#0a5c36', fontWeight: 600 }}>
                   {SITE.email}
                 </a>{' '}
                 or directed to our desk at <strong className="mono">{SITE.phoneDisplay}</strong>.
@@ -214,7 +214,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
             <span style={{ fontSize: '0.9rem', color: '#4c5550' }}>
               Need help right away? Speak with our residential desk.
             </span>
-            <a className="btn btn-copper btn-sm mono" href={SITE.phoneHref}>
+            <a className="btn btn-obsidian btn-sm mono" href={SITE.phoneHref}>
               <Phone size={15} aria-hidden="true" />
               <span>{SITE.phoneDisplay}</span>
             </a>

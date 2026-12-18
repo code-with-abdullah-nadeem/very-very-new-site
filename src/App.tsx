@@ -80,7 +80,7 @@ export function App() {
             <span>Street-level check &bull; {SITE.domain}</span>
             <strong className="mono">{SITE.phoneDisplay}</strong>
           </div>
-          <a className="btn btn-copper btn-sm" href={SITE.phoneHref}>
+          <a className="btn btn-citron btn-sm" href={SITE.phoneHref}>
             <Phone size={15} aria-hidden="true" />
             <span>Call Now</span>
           </a>

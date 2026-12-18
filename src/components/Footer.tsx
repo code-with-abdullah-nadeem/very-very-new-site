@@ -16,28 +16,27 @@ export function Footer({ onNavigate }: FooterProps) {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
-          <div className="footer-brand">
+          <div>
             <a
               href="/"
-              className="brand-lockup"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.7rem' }}
               onClick={(e) => go(e, '/')}
               aria-label={`${SITE.brandName} home`}
             >
               <BrandMark />
-              <span className="brand-copy">
-                <span className="brand-title">{SITE.brandName}</span>
+              <span className="brand-text">
+                <span className="brand-name">{SITE.brandName}</span>
                 <span className="brand-domain">{SITE.domain}</span>
               </span>
             </a>
 
             <p className="footer-summary">
-              Independent residential consultation desk helping U.S. households compare
-              street-verified fiber and cable internet, live TV channel packages, and 24/7 monitored
-              home security systems.
+              Independent residential consultation desk helping U.S. households verify street-level
+              fiber and cable internet, live TV channel packages, and 24/7 monitored home security.
             </p>
 
-            <a className="btn btn-copper btn-sm mono" href={SITE.phoneHref}>
-              <Phone size={15} aria-hidden="true" />
+            <a className="btn btn-citron btn-sm mono" href={SITE.phoneHref}>
+              <Phone size={14} aria-hidden="true" />
               <span>{SITE.phoneDisplay}</span>
             </a>
           </div>
@@ -62,28 +61,28 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a href="/#planner" onClick={(e) => go(e, '/', '#planner')}>
-                  Household Blueprint Tool
+                  Home Stack Builder
                 </a>
               </li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h4>Guidance</h4>
+            <h4>Desk &amp; Specs</h4>
             <ul>
               <li>
+                <a href="/#compare" onClick={(e) => go(e, '/', '#compare')}>
+                  Infrastructure Dossiers
+                </a>
+              </li>
+              <li>
                 <a href="/#process" onClick={(e) => go(e, '/', '#process')}>
-                  How Street Checks Work
+                  Verification Protocol
                 </a>
               </li>
               <li>
                 <a href="/#faq" onClick={(e) => go(e, '/', '#faq')}>
-                  Frequently Asked Questions
-                </a>
-              </li>
-              <li>
-                <a href="/#contact" onClick={(e) => go(e, '/', '#contact')}>
-                  Contact &amp; Callback Desk
+                  Homeowner Q&amp;A
                 </a>
               </li>
               <li>

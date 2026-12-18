@@ -1,50 +1,50 @@
 import { useState } from 'react';
-import { ChevronDown, Phone } from 'lucide-react';
+import { Minus, Phone, Plus } from 'lucide-react';
 import { FAQ_ITEMS, SITE } from '../config/site';
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="section">
-      <div className="container faq-layout">
-        <div>
-          <span className="section-eyebrow">Common Questions</span>
-          <h2 className="section-title">Clear Answers Before You Order</h2>
-          <p className="section-subtitle">
-            Honest details on how our independent consultation desk works, equipment choices,
-            bundling, and activation timelines.
-          </p>
-
-          <div className="faq-aside-box">
-            <p>
-              Have a specific building setup, HOA wiring rule, or moving date in mind? Call our desk
-              and ask directly.
+    <section id="faq" className="section section-white">
+      <div className="container">
+        <div className="section-head-split">
+          <div>
+            <span className="section-tag">Homeowner Q&amp;A Ledger</span>
+            <h2 className="section-title">Straight Answers Before You Place an Order</h2>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', alignItems: 'flex-start' }}>
+            <p className="section-desc">
+              Details on how {SITE.domain} works independently, equipment ownership, bundle math,
+              and activation windows.
             </p>
-            <a className="btn btn-pine btn-sm mono" href={SITE.phoneHref}>
-              <Phone size={15} aria-hidden="true" />
-              <span>{SITE.phoneDisplay}</span>
+            <a className="btn btn-obsidian btn-sm mono" href={SITE.phoneHref}>
+              <Phone size={14} aria-hidden="true" />
+              <span>Ask Directly: {SITE.phoneDisplay}</span>
             </a>
           </div>
         </div>
 
-        <div className="faq-list">
+        <div className="faq-ledger">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={item.question} className={`faq-item ${isOpen ? 'is-open' : ''}`}>
+              <div key={item.question} className={`faq-row ${isOpen ? 'is-open' : ''}`}>
                 <button
                   type="button"
-                  className="faq-trigger"
+                  className="faq-btn"
                   aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${idx}`}
+                  aria-controls={`faq-body-${idx}`}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                 >
-                  <span>{item.question}</span>
-                  <ChevronDown size={19} className="faq-chevron" aria-hidden="true" />
+                  <span className="faq-idx">0{idx + 1}</span>
+                  <span className="faq-q">{item.question}</span>
+                  <span className="faq-sign" aria-hidden="true">
+                    {isOpen ? <Minus size={15} /> : <Plus size={15} />}
+                  </span>
                 </button>
                 {isOpen && (
-                  <div id={`faq-panel-${idx}`} className="faq-answer">
+                  <div id={`faq-body-${idx}`} className="faq-body">
                     {item.answer}
                   </div>
                 )}

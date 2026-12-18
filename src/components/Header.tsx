@@ -12,32 +12,32 @@ interface HeaderProps {
 export function BrandMark() {
   return (
     <span className="brand-mark" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+      <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
         <path
-          d="M14 32C14 22.059 22.059 14 32 14C41.941 14 50 22.059 50 32"
-          stroke="#F6F4EF"
+          d="M14 35C14 25.059 22.059 17 32 17C41.941 17 50 25.059 50 35"
+          stroke="#F4F4F1"
           strokeWidth="5"
-          strokeLinecap="round"
+          strokeLinecap="square"
         />
         <path
-          d="M22 36C22 30.477 26.477 26 32 26C37.523 26 42 30.477 42 36"
-          stroke="#E0754F"
+          d="M23 38C23 33.029 27.029 29 32 29C36.971 29 41 33.029 41 38"
+          stroke="#D4F358"
           strokeWidth="5"
-          strokeLinecap="round"
+          strokeLinecap="square"
         />
-        <circle cx="32" cy="45" r="5" fill="#F6F4EF" />
+        <rect x="28" y="42" width="8" height="8" fill="#D4F358" />
       </svg>
     </span>
   );
 }
 
 const NAV_ITEMS = [
-  { label: 'Internet', hash: '#internet' },
-  { label: 'Cable TV', hash: '#tv' },
-  { label: 'Home Security', hash: '#security' },
-  { label: 'Household Planner', hash: '#planner' },
-  { label: 'How It Works', hash: '#process' },
+  { label: 'Services', hash: '#services' },
+  { label: 'Stack Builder', hash: '#planner' },
+  { label: 'Tech Dossiers', hash: '#compare' },
+  { label: 'Process', hash: '#process' },
   { label: 'FAQ', hash: '#faq' },
+  { label: 'Contact', hash: '#contact' },
 ];
 
 export function Header({ currentRoute, onNavigate }: HeaderProps) {
@@ -58,42 +58,25 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   };
 
   return (
-    <>
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <div className="utility-note">
-            <span className="utility-dot" aria-hidden="true" />
-            <span>
-              Independent U.S. residential connectivity &amp; security desk —{' '}
-              <strong style={{ color: '#F7F5F0' }}>{SITE.domain}</strong>
-            </span>
-          </div>
-          <div className="utility-right">
-            <span className="utility-hours">{SITE.hours}</span>
-            <a className="utility-phone mono" href={SITE.phoneHref}>
-              <Phone size={13} aria-hidden="true" />
-              <span>{SITE.phoneDisplay}</span>
+    <header className="site-header">
+      <div className="container">
+        <div className="header-grid">
+          <div className="brand-cell">
+            <a
+              href="/"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.7rem' }}
+              aria-label={`${SITE.brandName} home`}
+              onClick={(e) => handleNavClick(e)}
+            >
+              <BrandMark />
+              <span className="brand-text">
+                <span className="brand-name">{SITE.brandName}</span>
+                <span className="brand-domain">{SITE.domain}</span>
+              </span>
             </a>
           </div>
-        </div>
-      </div>
 
-      <header className="site-header">
-        <div className="container header-inner">
-          <a
-            href="/"
-            className="brand-lockup"
-            aria-label={`${SITE.brandName} home`}
-            onClick={(e) => handleNavClick(e)}
-          >
-            <BrandMark />
-            <span className="brand-copy">
-              <span className="brand-title">{SITE.brandName}</span>
-              <span className="brand-domain">{SITE.domain}</span>
-            </span>
-          </a>
-
-          <nav className="nav-desktop" aria-label="Primary navigation">
+          <nav className="nav-cell" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.hash}
@@ -107,9 +90,14 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             ))}
           </nav>
 
-          <div className="header-actions">
-            <a className="btn btn-copper btn-sm mono header-call-desktop" href={SITE.phoneHref}>
-              <Phone size={15} aria-hidden="true" />
+          <div className="call-cell">
+            <span className="live-indicator">
+              <span className="live-dot" aria-hidden="true" />
+              <span>US Desk Open</span>
+            </span>
+
+            <a className="btn btn-citron btn-sm mono header-call-btn" href={SITE.phoneHref}>
+              <Phone size={14} aria-hidden="true" />
               <span>{SITE.phoneShort}</span>
             </a>
 
@@ -117,36 +105,29 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               type="button"
               className="menu-toggle"
               aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
+              aria-controls="mobile-drawer"
               aria-label="Toggle navigation menu"
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              {menuOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
           </div>
         </div>
+      </div>
 
-        <div id="mobile-navigation" className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}>
-          <div className="mobile-nav-links">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.hash}
-                href={`/${item.hash}`}
-                onClick={(e) => handleNavClick(e, item.hash)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a href="/#contact" onClick={(e) => handleNavClick(e, '#contact')}>
-              Contact Desk
+      <div id="mobile-drawer" className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}>
+        <div className="mobile-drawer-links">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.hash} href={`/${item.hash}`} onClick={(e) => handleNavClick(e, item.hash)}>
+              {item.label}
             </a>
-          </div>
-          <a className="btn btn-copper btn-block mono" href={SITE.phoneHref}>
-            <Phone size={16} aria-hidden="true" />
-            <span>Call {SITE.phoneDisplay}</span>
-          </a>
+          ))}
         </div>
-      </header>
-    </>
+        <a className="btn btn-citron btn-block mono" href={SITE.phoneHref}>
+          <Phone size={15} aria-hidden="true" />
+          <span>Call {SITE.phoneDisplay}</span>
+        </a>
+      </div>
+    </header>
   );
 }

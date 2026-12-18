@@ -119,7 +119,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="footer-disclosure">
-          <strong>Independent Service Disclosure:</strong> {SITE.brandName} ({SITE.domain}) operates
+          <strong>Independent Service Disclosure:</strong> {SITE.legalName} ({SITE.domain}) operates
           independently as a residential connectivity and home security consultation and
           order-assistance service. We are not a direct telecommunications network operator or
           utility carrier. Exact internet speeds, fiber or cable line availability, live TV channel
@@ -130,7 +130,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="footer-bottom">
           <span>
-            &copy; {SITE.year} {SITE.brandName} ({SITE.domain}). All rights reserved.
+            &copy; {SITE.year} {SITE.legalName} ({SITE.domain}). All rights reserved.
           </span>
           <span className="mono">
             Toll-Free: {SITE.phoneDisplay} &bull; {SITE.email}

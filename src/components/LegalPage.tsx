@@ -27,7 +27,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
               <p className="legal-updated">Effective Date: January 2026 &bull; {SITE.domain}</p>
 
               <p>
-                {SITE.brandName} ({SITE.domain}) respects your privacy and handles personal
+                {SITE.legalName} ({SITE.domain}) respects your privacy and handles personal
                 information with practical care. This policy explains what information we collect
                 when you visit our site, email our support desk, or call our toll-free line at{' '}
                 <strong className="mono">{SITE.phoneDisplay}</strong>.
@@ -64,7 +64,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
               <h2>4. Your Privacy Choices</h2>
               <p>
                 You may request access to, correction of, or deletion of contact information you
-                previously shared with {SITE.brandName} by emailing{' '}
+                previously shared with {SITE.legalName} by emailing{' '}
                 <a href={`mailto:${SITE.email}`} style={{ color: '#0a5c36', fontWeight: 600 }}>
                   {SITE.email}
                 </a>{' '}
@@ -86,7 +86,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
 
               <h2>1. Scope of Service</h2>
               <p>
-                {SITE.brandName} provides informational resources, household sizing tools, and
+                {SITE.legalName} provides informational resources, household sizing tools, and
                 telephone-based consultation to help U.S. residential consumers evaluate and order
                 home internet, cable television, and home security services. We do not directly
                 own or operate physical fiber, coaxial, cellular, or alarm monitoring networks.
@@ -125,13 +125,13 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
 
               <p>
                 Transparency matters when ordering essential home utilities. Please read this
-                disclosure regarding the independent role of <strong>{SITE.brandName}</strong> (
+                disclosure regarding the independent role of <strong>{SITE.legalName}</strong> (
                 {SITE.domain}).
               </p>
 
               <h2>1. Independent Operation</h2>
               <p>
-                {SITE.brandName} operates as an independent residential connectivity and home
+                {SITE.legalName} operates as an independent residential connectivity and home
                 security consultation and order-assistance desk. Calling{' '}
                 <strong className="mono">{SITE.phoneDisplay}</strong> connects you with our
                 consultation team—not directly to an individual ISP&apos;s billing or technical
@@ -170,7 +170,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
 
               <p>
                 Consultation calls and street-level availability checks with{' '}
-                <strong>{SITE.brandName}</strong> ({SITE.domain}) are completely free of charge.
+                <strong>{SITE.legalName}</strong> ({SITE.domain}) are completely free of charge.
                 We do not charge a separate consultation fee to compare options or review your home
                 setup.
               </p>

@@ -57,9 +57,9 @@ export function ContactSection() {
             <div className="contact-plain-cell">
               <span className="contact-plain-label">
                 <Globe size={14} aria-hidden="true" />
-                <span>Website</span>
+                <span>Operating Entity</span>
               </span>
-              <span className="contact-plain-value mono">{SITE.domain}</span>
+              <span className="contact-plain-value">{SITE.legalName}</span>
             </div>
           </div>
         </div>

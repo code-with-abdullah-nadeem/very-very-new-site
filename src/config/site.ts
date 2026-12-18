@@ -3,10 +3,10 @@ export const SITE = {
   legalName: 'Clearline Home Solutions LLC',
   domain: 'getinternetonline.us',
   url: 'https://getinternetonline.us',
-  phoneDisplay: '+1 (866) 685-9417',
-  phoneShort: '(866) 685-9417',
-  phoneHref: 'tel:+18666859417',
-  phoneRaw: '+18666859417',
+  phoneDisplay: '+1 (866) 482-2715',
+  phoneShort: '(866) 482-2715',
+  phoneHref: 'tel:+18664822715',
+  phoneRaw: '+18664822715',
   email: 'support@getinternetonline.us',
   hours: 'Mon – Sun, 8:00 AM – 10:00 PM EST',
   year: 2026,
@@ -165,7 +165,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What is Clearline Home Solutions LLC (getinternetonline.us), and how does your desk work?',
     answer:
-      'Clearline Home Solutions LLC operates getinternetonline.us as an independent residential connectivity and home security consultation and order-assistance desk. Instead of calling multiple carriers to piece together speeds, channel lineups, and security hardware, you can call +1 (866) 685-9417 once to review what reaches your street and place an order for eligible services.',
+      'Clearline Home Solutions LLC operates getinternetonline.us as an independent residential connectivity and home security consultation and order-assistance desk. Instead of calling multiple carriers to piece together speeds, channel lineups, and security hardware, you can call +1 (866) 482-2715 once to review what reaches your street and place an order for eligible services.',
   },
   {
     question: 'Why do I need an address check instead of relying on ZIP code estimates alone?',

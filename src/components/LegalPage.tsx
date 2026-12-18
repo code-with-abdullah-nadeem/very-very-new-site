@@ -29,15 +29,15 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
               <p>
                 {SITE.brandName} ({SITE.domain}) respects your privacy and handles personal
                 information with practical care. This policy explains what information we collect
-                when you visit our site, use our ZIP preview tool, request a callback, or call our
-                toll-free desk at <strong className="mono">{SITE.phoneDisplay}</strong>.
+                when you visit our site, email our support desk, or call our toll-free line at{' '}
+                <strong className="mono">{SITE.phoneDisplay}</strong>.
               </p>
 
               <h2>1. Information You Provide</h2>
               <ul>
                 <li>
-                  Contact details you submit when requesting a callback or emailing us, such as your
-                  name, phone number, email address, and service interest.
+                  Contact details you share when emailing us or speaking with our desk by phone,
+                  such as your name, phone number, email address, and service interest.
                 </li>
                 <li>
                   Location details (such as a 5-digit ZIP code or street address shared during a
@@ -94,11 +94,11 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
 
               <h2>2. Accuracy of Regional Estimates</h2>
               <p>
-                Interactive tools on {SITE.domain}—including the ZIP area preview and Household
-                Connectivity Blueprint—provide general guidance. Actual download/upload speeds,
-                broadcast channel lineups, monitoring availability, taxes, equipment charges, and
-                promotional eligibility vary by exact street address and are governed by the
-                applicable service provider&apos;s customer agreement.
+                Planning tools on {SITE.domain}—such as the Household Stack Builder—provide general
+                guidance. Actual download/upload speeds, broadcast channel lineups, monitoring
+                availability, taxes, equipment charges, and promotional eligibility vary by exact
+                street address and are governed by the applicable service provider&apos;s customer
+                agreement.
               </p>
 
               <h2>3. Acceptable Use</h2>

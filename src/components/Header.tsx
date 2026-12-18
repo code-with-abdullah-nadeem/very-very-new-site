@@ -34,7 +34,7 @@ export function BrandMark() {
 const NAV_ITEMS = [
   { label: 'Services', hash: '#services' },
   { label: 'Stack Builder', hash: '#planner' },
-  { label: 'Tech Dossiers', hash: '#compare' },
+  { label: 'Compare', hash: '#compare' },
   { label: 'Process', hash: '#process' },
   { label: 'FAQ', hash: '#faq' },
   { label: 'Contact', hash: '#contact' },

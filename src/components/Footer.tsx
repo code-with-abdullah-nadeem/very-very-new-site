@@ -81,8 +81,8 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="/#faq" onClick={(e) => go(e, '/', '#faq')}>
-                  Homeowner Q&amp;A
+                <a href="/#contact" onClick={(e) => go(e, '/', '#contact')}>
+                  Contact Desk
                 </a>
               </li>
               <li>

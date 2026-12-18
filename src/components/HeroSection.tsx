@@ -1,49 +1,14 @@
-import { FormEvent, useState } from 'react';
-import { ArrowUpRight, MapPin, Phone, ShieldCheck, Tv, Wifi } from 'lucide-react';
-import { lookupZipRegion, ServiceId, SITE } from '../config/site';
-
-const SERVICE_PILLS: { id: ServiceId; label: string; icon: typeof Wifi }[] = [
-  { id: 'internet', label: 'Internet', icon: Wifi },
-  { id: 'tv', label: 'Cable TV', icon: Tv },
-  { id: 'security', label: 'Home Security', icon: ShieldCheck },
-];
+import { ArrowDownRight, Phone } from 'lucide-react';
+import { SITE } from '../config/site';
 
 export function HeroSection() {
-  const [selectedServices, setSelectedServices] = useState<ServiceId[]>(['internet', 'tv', 'security']);
-  const [zipInput, setZipInput] = useState('');
-  const [zipError, setZipError] = useState('');
-  const [checkedZip, setCheckedZip] = useState<string | null>(null);
-
-  const toggleService = (id: ServiceId) => {
-    setSelectedServices((prev) => {
-      if (prev.includes(id)) {
-        return prev.length === 1 ? prev : prev.filter((item) => item !== id);
-      }
-      return [...prev, id];
-    });
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const cleaned = zipInput.replace(/\D/g, '').slice(0, 5);
-    if (cleaned.length !== 5) {
-      setZipError('Enter a valid 5-digit U.S. ZIP code to preview regional availability.');
-      setCheckedZip(null);
-      return;
-    }
-    setZipError('');
-    setCheckedZip(cleaned);
-  };
-
-  const regionData = checkedZip ? lookupZipRegion(checkedZip) : null;
-
   return (
     <section className="hero-poster" aria-labelledby="hero-heading">
       <div className="container">
         <div className="hero-main-grid">
           <div>
             <div className="hero-kicker">
-              <span className="hero-kicker-tag">getinternetonline.us</span>
+              <span className="hero-kicker-tag">{SITE.domain}</span>
               <span>Independent Residential Utility Desk</span>
             </div>
 
@@ -52,97 +17,25 @@ export function HeroSection() {
             </h1>
 
             <p className="hero-subcopy">
-              Stop guessing which fiber lines, live TV channel packages, or 24/7 security kits
-              actually serve your street. Preview your ZIP below or call our residential desk to
-              verify exact street-level options in minutes.
+              Skip carrier runaround and generic neighborhood estimates. Call our residential desk
+              to check real fiber and cable internet lines, live TV channel packages, and 24/7
+              monitored home security available at your street address.
             </p>
 
-            {/* Horizontal Command Bar */}
-            <div className="zip-command">
-              <div className="zip-command-top">
-                <span className="zip-command-label">ZIP Coverage Command</span>
-                <div className="zip-pill-group" role="group" aria-label="Filter services">
-                  {SERVICE_PILLS.map(({ id, label, icon: Icon }) => {
-                    const active = selectedServices.includes(id);
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        className={`zip-pill ${active ? 'is-active' : ''}`}
-                        aria-pressed={active}
-                        onClick={() => toggleService(id)}
-                      >
-                        <Icon size={13} aria-hidden="true" />
-                        <span>{label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <form className="zip-bar-form" onSubmit={handleSubmit} noValidate>
-                <div className="zip-field-wrap">
-                  <MapPin size={16} className="zip-field-icon" aria-hidden="true" />
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    maxLength={5}
-                    aria-label="Enter 5-digit ZIP code"
-                    placeholder="Enter 5-digit ZIP (e.g. 75024)"
-                    className="zip-field"
-                    value={zipInput}
-                    onChange={(e) => {
-                      setZipInput(e.target.value.replace(/\D/g, '').slice(0, 5));
-                      if (zipError) setZipError('');
-                    }}
-                  />
-                </div>
-
-                <button type="submit" className="btn btn-citron">
-                  <span>Check Area</span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </button>
-
-                <a className="btn btn-ghost-dark mono" href={SITE.phoneHref}>
-                  <Phone size={15} aria-hidden="true" />
-                  <span>{SITE.phoneShort}</span>
-                </a>
-              </form>
-
-              {zipError && (
-                <p className="zip-err" role="alert">
-                  {zipError}
-                </p>
-              )}
-
-              {regionData && checkedZip && (
-                <div className="zip-drawer-result" aria-live="polite">
-                  <div>
-                    <div className="zip-drawer-meta">
-                      <span className="zip-code-badge">ZIP {checkedZip}</span>
-                      <span className="mono" style={{ fontSize: '0.74rem', color: '#a6afb7' }}>
-                        {regionData.statesHint}
-                      </span>
-                    </div>
-                    <h3>{regionData.regionName}</h3>
-                    <p>{regionData.infrastructureNote}</p>
-                  </div>
-                  <a className="btn btn-citron btn-sm mono" href={SITE.phoneHref}>
-                    <Phone size={14} aria-hidden="true" />
-                    <span>Verify Street: {SITE.phoneShort}</span>
-                  </a>
-                </div>
-              )}
+            <div className="hero-actions-row">
+              <a className="btn btn-citron btn-lg mono" href={SITE.phoneHref}>
+                <Phone size={17} aria-hidden="true" />
+                <span>Call {SITE.phoneDisplay}</span>
+              </a>
+              <a className="btn btn-ghost-dark btn-lg" href="#services">
+                <span>Explore Services</span>
+                <ArrowDownRight size={17} aria-hidden="true" />
+              </a>
             </div>
 
             <p className="hero-micro-note">
-              Exact fiber drop, regional sports lineups, and monthly promotional rates are verified
-              at your exact street address by calling{' '}
-              <a href={SITE.phoneHref} className="mono" style={{ color: '#d4f358' }}>
-                {SITE.phoneDisplay}
-              </a>
-              .
+              Free street-level availability review &bull; Standalone or bundled options &bull;{' '}
+              {SITE.hours}
             </p>
           </div>
 

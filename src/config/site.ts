@@ -57,7 +57,7 @@ export const SERVICES: ServiceDetail[] = [
     image: '/images/service-tv.jpg',
     imageAlt: 'Warm contemporary living room with a sleek wall-mounted 4K television above a walnut console',
     imageCaption: 'Live local channels, regional sports coverage, cloud DVR, and 4K set-top options.',
-    ctaLabel: 'Review TV Lineups by ZIP Code',
+    ctaLabel: 'Review Live TV Lineups',
     specs: [
       { label: 'Channel Tiers', value: '75+ to 220+ Live Channels' },
       { label: 'Recording', value: 'Multi-Stream Cloud & Whole-Home DVR' },
@@ -136,7 +136,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Verify Street-Level Infrastructure',
     description:
-      'Broadband lines and TV franchises can change from one block to the next. Start with your ZIP code or call our desk so we check what physically serves your address.',
+      'Broadband lines and TV franchises can change from one block to the next. Call our desk so we can check what physically serves your exact street address.',
     detail: 'Checks wired fiber, coax broadband, fixed 5G, and regional broadcast availability.',
   },
   {
@@ -193,78 +193,3 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-/**
- * Provides an honest, regional infrastructure overview based on the first digit
- * of a valid 5-digit U.S. ZIP code. Explicitly notes that final serviceability
- * is confirmed at the exact street address via phone consultation.
- */
-export function lookupZipRegion(zip: string): {
-  regionName: string;
-  statesHint: string;
-  infrastructureNote: string;
-  typicalTiers: string[];
-} {
-  const first = zip.charAt(0);
-  const regions: Record<string, { regionName: string; statesHint: string; infrastructureNote: string }> = {
-    '0': {
-      regionName: 'Northeast & New England Corridor',
-      statesHint: 'CT, MA, ME, NH, NJ, RI, VT',
-      infrastructureNote: 'Dense metro fiber footprint alongside established DOCSIS cable broadband and regional sports broadcasts.',
-    },
-    '1': {
-      regionName: 'Mid-Atlantic & Tri-State Corridor',
-      statesHint: 'DE, NY, PA',
-      infrastructureNote: 'Broad availability of symmetrical fiber in urban/suburban zones plus multi-gig cable and 24/7 security dispatch.',
-    },
-    '2': {
-      regionName: 'Mid-Atlantic & Chesapeake Region',
-      statesHint: 'DC, MD, NC, SC, VA, WV',
-      infrastructureNote: 'Active fiber-to-the-home expansion paired with high-split cable networks and widespread 5G wireless coverage.',
-    },
-    '3': {
-      regionName: 'Southeast & Gulf Coast Region',
-      statesHint: 'AL, FL, GA, MS, TN',
-      infrastructureNote: 'Strong residential fiber corridors across metro suburbs, full live cable lineups, and cellular-backed security monitoring.',
-    },
-    '4': {
-      regionName: 'Great Lakes & Ohio Valley',
-      statesHint: 'IN, KY, MI, OH',
-      infrastructureNote: 'Mix of gigabit cable broadband, growing neighborhood fiber rings, and fixed 5G options for rural edges.',
-    },
-    '5': {
-      regionName: 'Upper Midwest & Northern Plains',
-      statesHint: 'IA, MN, MT, ND, SD, WI',
-      infrastructureNote: 'Municipal and regional fiber networks in town centers complemented by cable broadband and 5G wireless.',
-    },
-    '6': {
-      regionName: 'Central Midwest Corridor',
-      statesHint: 'IL, KS, MO, NE',
-      infrastructureNote: 'High-speed cable and fiber availability across major metros with flexible standalone and bundled TV options.',
-    },
-    '7': {
-      regionName: 'South Central & Sun Belt',
-      statesHint: 'AR, LA, OK, TX',
-      infrastructureNote: 'Rapid multi-gig fiber rollout across growing residential neighborhoods plus comprehensive live sports TV and smart security.',
-    },
-    '8': {
-      regionName: 'Mountain West & Southwest',
-      statesHint: 'AZ, CO, ID, NM, NV, UT, WY',
-      infrastructureNote: 'High-capacity metro cable and fiber networks paired with strong fixed 5G coverage across suburban developments.',
-    },
-    '9': {
-      regionName: 'West Coast & Pacific Region',
-      statesHint: 'AK, CA, HI, OR, WA',
-      infrastructureNote: 'Extensive fiber-to-the-home and gigabit cable coverage with low-latency routing and full smart-home security support.',
-    },
-  };
-
-  const match = regions[first] ?? regions['7'];
-  return {
-    ...match,
-    typicalTiers: [
-      'Fiber & Cable Broadband (300 Mbps – 2 Gbps)',
-      'Live Cable TV + Regional Sports & Cloud DVR',
-      '24/7 Cellular-Backed Home Security & Video Doorbells',
-    ],
-  };
-}
